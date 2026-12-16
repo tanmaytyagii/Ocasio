@@ -1,8 +1,29 @@
-# Foundation verification · 23 November 2026
+# Platform verification
 
 Local execution evidence, not production certification or full-phase acceptance.
 
-## Latest: account identity and local mail · 23 November 2026
+## Phase 1 public preview · 16 December 2026
+
+| Check | Observed result |
+|---|---|
+| Reproducible build | A fresh lockfile install succeeded from the npm cache with Node 22.23.4 and npm 10.9.9. The marketing build prerendered all pages and exported `404.html`, the favicon and Pages `_headers`. |
+| Standalone preview | Chrome loaded the static export at `http://127.0.0.1:4173`. The API and PostgreSQL on their configured local ports refused connections. All observed page requests stayed on the preview origin and none used the API. |
+| Direct routes and 404 | Home, How it works and Our story returned HTTP 200 on direct navigation. The slashless How it works URL redirected to its canonical path. An unknown route returned HTTP 404 with the branded page and a working home link. |
+| Responsive and keyboard | All four pages fit the viewport at 320, 390, 768 and 1440 pixels in Chrome. Visible focus, the skip link, the primary CTA and the 404 recovery link worked from the keyboard at 390 and 1440 pixels. No browser exceptions or failed subresources were observed. |
+| Existing platform | `npm run build` and `npm run typecheck` passed. All six existing unit/contract tests passed via `node --import tsx --test tests/*.test.ts`. The sandbox blocked the `tsx` CLI’s local IPC socket, so the direct Node invocation ran the same test files. |
+
+Desktop and mobile screenshots for all four pages are in
+`/private/tmp/Ocasio-phase-1-review/` on the review Mac. This slice leaves the
+Cloudflare deployment, live hostname and headers, cross-browser checks and the
+database integration suite unverified. Founder review of the copy and visuals
+remains open.
+
+Before the release commit, the mobile headline letter spacing was loosened at
+widths up to 660 pixels. The Node 22 export and all workspace type checks passed
+again. Chrome repeated the four-width, keyboard, direct route and branded HTTP
+404 checks against the rebuilt export with the API and database offline.
+
+## Account identity and local mail · 23 November 2026
 
 **39 tests passed: 6 unit/contract + 33 PostgreSQL/API/worker integration tests; none failed or skipped.** Full compiled build and all workspace type checks passed. Migrations003/004 applied to the local application database without a reset. All integration suites created and removed only their own disposable databases. Mail tests require local Mailpit; the CI workflow now includes that service.
 
