@@ -1,10 +1,8 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'How it works',
-  description: 'See how Ocasio plans to help you choose one event service or build a package from local vendors.',
-};
+import { mainPages, pageMetadata } from '../seo';
+
+export const metadata = pageMetadata(mainPages.explore);
 
 export default function HowItWorksPage() {
   return (
@@ -53,6 +51,28 @@ export default function HowItWorksPage() {
         <p className="section-note">
           We also plan to offer optional paid help with finding vendors and coordinating the occasion.
         </p>
+      </section>
+
+      <section className="section wrap questions">
+        <h2>Questions about Ocasio</h2>
+        <div className="question-list">
+          <details>
+            <summary>Can I book through Ocasio now?</summary>
+            <p>Bookings aren’t open yet. You can use our <Link href="/guides/">planning guides</Link> to work out what you need for your occasion.</p>
+          </details>
+          <details>
+            <summary>Do I have to choose a package?</summary>
+            <p>Our plan is to offer both options. You’ll be able to choose a single service or put together a package and choose the vendor for each part.</p>
+          </details>
+          <details>
+            <summary>How would I know my booking is confirmed?</summary>
+            <p>Under the planned model, each vendor accepts their own part of a request. A request alone does not confirm a service.</p>
+          </details>
+          <details>
+            <summary>Where will Ocasio launch?</summary>
+            <p>We’re still deciding where to launch. We’ll share confirmed service areas when they’re ready.</p>
+          </details>
+        </div>
       </section>
 
       <section className="wrap">

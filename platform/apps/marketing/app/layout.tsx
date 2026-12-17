@@ -1,14 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navigation } from './navigation';
+import { canonicalOrigin } from './seo';
 import './styles.css';
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Ocasio — Find the right people for your occasion',
-    template: '%s · Ocasio',
-  },
-  description: 'Ocasio is building a place to discover local event vendors and put together services that fit your occasion. Bookings aren’t open yet.',
+  robots: canonicalOrigin ? { index: true, follow: true } : { index: false, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -30,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <p>Bookings aren’t open yet.</p>
           <nav aria-label="Footer navigation">
             <Link href="/explore/">How it works</Link>
+            <Link href="/guides/">Planning guides</Link>
             <Link href="/about/">Our story</Link>
           </nav>
         </footer>

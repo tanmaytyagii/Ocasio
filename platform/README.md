@@ -21,24 +21,35 @@ services.
 
 Use a Free Pages project. Keep `main` as the production branch with automatic
 production deployments disabled during review. Build
-`codex/phase-1-marketing` as a Preview deployment and confirm its commit in
+`codex/phase-1-seo` as a Preview deployment and confirm its commit in
 the deployment details. Enable or trigger a production deployment only after
 the founder approves publication.
 
 | Setting | Value |
 | --- | --- |
 | Repository / production branch | `tanmaytyagii/Ocasio` / `main` |
-| Preview branch | `codex/phase-1-marketing` |
+| Preview branch | `codex/phase-1-seo` |
 | Framework preset | Next.js (Static HTML Export), with the overrides below |
 | Root directory | `platform` |
 | Build command | `npm ci && npm run build -w @ocasio/marketing` |
 | Build output directory | `apps/marketing/out` |
 | Build environment | `NODE_VERSION=22.23.4`, `SKIP_DEPENDENCY_INSTALL=1` |
 
-The generated output contains the static routes, `404.html`, and the Pages
-`_headers` file. Once the hostname is assigned, verify the preview HTTPS URL, direct
-routes, branded HTTP 404 and headers on Pages. Set the canonical URLs to the final
-hostname before sharing the live site.
+The generated output contains the static routes, `404.html`, Pages `_headers`,
+`robots.txt`, `sitemap.xml`, and a branded share image. The preview stays
+`noindex` and uses the Cloudflare preview URL for social metadata. Confirm
+the preview HTTPS URL, direct routes, branded HTTP 404 and headers on Pages.
+
+After approval, set `OCASIO_SITE_URL` to the final HTTPS origin in the
+**Production** build environment, then deploy from `main`. This enables
+indexing, self-canonical URLs, the production sitemap, and structured data.
+The variable takes an origin only, for example `https://ocasio.example`.
+Feature-branch builds stay `noindex` even if the production value is inherited.
+
+After a local build, check the static export from `platform/` with
+`python3 apps/marketing/scripts/verify-export.py`. To check an indexable build,
+pass `--origin` with the expected production origin. To check preview sharing
+metadata, pass `--share-origin` with the expected preview origin.
 
 ## Local development
 

@@ -1,10 +1,8 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Our story',
-  description: 'Meet the idea behind Ocasio, started by three developer friends who want to make finding local event vendors easier.',
-};
+import { mainPages, pageMetadata } from '../seo';
+
+export const metadata = pageMetadata(mainPages.about);
 
 export default function StoryPage() {
   return (
