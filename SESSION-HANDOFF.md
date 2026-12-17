@@ -1,6 +1,38 @@
 # Ocasio — start here when continuing
 
-Updated 23 November 2026. This file is the durable session handoff. Read this, `platform/docs/IMPLEMENTATION-STATUS.md`, `platform/docs/VERIFICATION.md`, then `product-planning/08-PHASED-IMPLEMENTATION-PLAN.md` and `09-EXECUTION-BACKLOG-AND-COVERAGE.md` before changing the product.
+Updated 17 December 2026. This file is the durable session handoff. Read this, `platform/docs/IMPLEMENTATION-STATUS.md`, `platform/docs/VERIFICATION.md`, then `product-planning/08-PHASED-IMPLEMENTATION-PLAN.md` and `09-EXECUTION-BACKLOG-AND-COVERAGE.md` before changing the product.
+
+## Current slice · Phase 1 SEO review
+
+The founder requested a second review branch, `codex/phase-1-seo`, based on
+the original Phase 1 branch. The founder will decide whether to merge. The
+SEO slice adds planning guides, a browser-local checklist and a launch FAQ,
+with production indexing gated by the approved production hostname. Keep the
+original founder details, open launch locations and closed booking status.
+Cloudflare Pages authentication is still required for hosted verification.
+
+Local preview instructions and the production SEO configuration are in the
+[platform README](platform/README.md). See [verification](platform/docs/VERIFICATION.md)
+for build and browser evidence.
+
+## Previous slice · Phase 1 public preview
+
+The verified Ocasio clone is at `/private/tmp/Ocasio-phase-1` on
+`codex/phase-1-marketing`, based on GitHub `main` at `816a8b2`. The founder approved committing and pushing this branch, opening a draft pull
+request, and creating a free Cloudflare Pages branch preview. Merging to
+`main` and publishing production each require founder approval.
+
+Open [the preview](http://127.0.0.1:4173). From `platform/`, rebuild and serve with
+`npm run build -w @ocasio/marketing` and `npm run preview -w @ocasio/marketing`.
+Screenshots for all four routes are in `/private/tmp/Ocasio-phase-1-review/` on
+the review Mac. See the [verification evidence](platform/docs/VERIFICATION.md)
+and [planned Pages settings](platform/README.md).
+
+The release keeps the reviewed design and copy, with slightly more headline
+letter spacing on narrow screens. Keep bookings closed and launch locations
+open in the copy. Names, photos and a contact inbox need separately approved
+details. Use `ocasio` for the Pages project if available, and ask the founder
+before selecting any other name.
 
 ## Working agreement
 

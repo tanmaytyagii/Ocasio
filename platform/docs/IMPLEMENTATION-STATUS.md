@@ -1,6 +1,23 @@
 # Implementation status and boundaries
 
-Status: Phase 0 partial; Phase 2 partial; Phase 3 security/session work started. Email/password identity and configurable Google integration are implemented; no phase-wide production approval, payment provider or legal approval is established here.
+Status: Phase 0 partial; Phase 1 public SEO review branch; Phase 2 partial; Phase 3 security/session work started. Email/password identity and configurable Google integration are implemented; no phase-wide production approval, payment provider or legal approval is established here.
+
+## Phase 1 public website
+
+`apps/marketing` exports a standalone Next.js public site with Home, How it works
+(`/explore/`), Our story (`/about/`) and a branded 404. It introduces Ocasio as
+a future local event-vendor discovery service, uses an illustrative birthday to
+explain individual services and packages, and keeps launch cities open. The
+reviewed copy stays in place. The SEO review branch adds a Guides hub, four
+original planning articles, a browser-local event checklist, and a launch FAQ.
+It also adds crawlable cross-links, page metadata, preview `noindex`, and
+production canonicals, sitemap, social cards and structured data.
+
+The full-stack web, API and worker retain their current entry points. The
+marketing app has its own build command. Cloudflare Pages
+settings are documented in the [platform README](../README.md). The mature
+product’s Phase 1 brand kit, wider sitemap, prototypes and user validation
+remain open.
 
 ## Foundation scope
 
